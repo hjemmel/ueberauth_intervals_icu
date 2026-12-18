@@ -61,7 +61,7 @@ jobs:
 
   compat:
     name: Elixir ${{ matrix.elixir }} / OTP ${{ matrix.otp }}
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.runner || 'ubuntu-latest' }}
 
     strategy:
       fail-fast: false
@@ -69,6 +69,8 @@ jobs:
         include:
           - elixir: "1.15"
             otp: "25"
+            # Hex provides OTP 25 builds for Ubuntu 24.04.
+            runner: ubuntu-24.04
           - elixir: "1.17"
             otp: "26"
           - elixir: "1.18"
